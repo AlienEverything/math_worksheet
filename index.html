@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورقة عمل الرياضيات - Math Worksheet</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #7e22ce 50%, #e11d48 75%, #fb923c 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(138, 180, 248, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: headerPattern 20s linear infinite;
+        }
+
+        @keyframes headerPattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-weight: 900;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .credits {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px auto;
+            max-width: 700px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .credits p {
+            margin: 15px 0;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .lang-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+            color: #667eea;
+            border: 3px solid #667eea;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            z-index: 1000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        body[dir="ltr"] .lang-toggle {
+            right: auto;
+            left: 30px;
+        }
+
+        .lang-toggle:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .content {
+            padding: 60px 40px;
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .worksheet-section {
+            margin-bottom: 80px;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.8em;
+            font-weight: 900;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 5px solid;
+            border-image: linear-gradient(90deg, #667eea 0%, #764ba2 50%, transparent 100%) 1;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            animation: titleUnderline 2s ease-in-out infinite;
+        }
+
+        @keyframes titleUnderline {
+            0%, 100% { width: 100px; }
+            50% { width: 200px; }
+        }
+
+        .question-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .question-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .question-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+            border-color: #667eea;
+        }
+
+        .question-card:hover::before {
+            opacity: 1;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            color: #2d3748;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .figure-note {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px dashed #f59e0b;
+            border-radius: 15px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #92400e;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .choice {
+            padding: 20px 25px;
+            border: 3px solid #e2e8f0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            font-size: 1.1em;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .choice:hover::before {
+            left: 100%;
+        }
+
+        .choice:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        body[dir="ltr"] .choice:hover {
+            transform: translateX(-5px);
+        }
+
+        .choice.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-color: #28a745;
+            font-weight: 900;
+            box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .choice.correct::after {
+            content: " ✓";
+            color: #28a745;
+            font-size: 1.5em;
+            font-weight: 900;
+            margin-left: 10px;
+        }
+
+        body[dir="ltr"] .choice.correct::after {
+            margin-left: 0;
+            margin-right: 10px;
+        }
+
+        .explanation {
+            background: linear-gradient(135deg, #e7f3ff 0%, #dbeafe 100%);
+            border-left: 6px solid #667eea;
+            padding: 20px 25px;
+            margin-top: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        body[dir="ltr"] .explanation {
+            border-left: none;
+            border-right: 6px solid #667eea;
+        }
+
+        .explanation-title {
+            font-weight: 900;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .explanation p {
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+
+            .choices {
+                grid-template-columns: 1fr;
+            }
+
+            .question-card {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body dir="rtl">
+    <button class="lang-toggle" onclick="toggleLanguage()">English</button>
+
+    <div class="container">
+        <div class="header">
+            <h1 data-ar="ورقة عمل الرياضيات" data-en="Math Worksheet">ورقة عمل الرياضيات</h1>
+            <div class="credits">
+                <p data-ar="المعلم: احمد الحسيني" data-en="Teacher: Ahmed Al-Husseini">المعلم: احمد الحسيني</p>
+                <p data-ar="حل الطالب: حسن الشخص" data-en="Solution by Student: Hassan Al-Shakhes">حل الطالب: حسن الشخص</p>
+                <p data-ar="الصف: أولى أول (1/1)" data-en="Class: 1/1">الصف: أولى أول (1/1)</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Section 1: Quadrilaterals -->
+            <div class="worksheet-section">
+                <h2 class="section-title" data-ar="الأشكال الرباعية" data-en="Quadrilaterals">الأشكال الرباعية</h2>
+
+                <!-- Q1 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 1" data-en="Question 1">السؤال 1</span>
+                    <div class="question-text" data-ar="إذا كان قطرا شكل رباعي ينصف كل منها الآخر وغير متطابقين وغير متعامدين، فإن الشكل:" 
+                         data-en="If the diagonals of a quadrilateral bisect each other but are neither congruent nor perpendicular, the shape is:">
+                        إذا كان قطرا شكل رباعي ينصف كل منها الآخر وغير متطابقين وغير متعامدين، فإن الشكل:
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ مربع" data-en="Ⓐ Square">Ⓐ مربع</div>
+                        <div class="choice" data-ar="Ⓑ مستطيل" data-en="Ⓑ Rectangle">Ⓑ مستطيل</div>
+                        <div class="choice" data-ar="Ⓒ معين" data-en="Ⓒ Rhombus">Ⓒ معين</div>
+                        <div class="choice correct" data-ar="Ⓓ متوازي أضلاع" data-en="Ⓓ Parallelogram">Ⓓ متوازي أضلاع</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="متوازي الأضلاع له أضلاع متقابلة متوازية ومتساوية، لكن الزوايا ليست قائمة والأضلاع المتجاورة غير متساوية."
+                           data-en="A parallelogram has opposite sides parallel and equal, but angles are not right angles and adjacent sides are not equal.">
+                           متوازي الأضلاع له أضلاع متقابلة متوازية ومتساوية، لكن الزوايا ليست قائمة والأضلاع المتجاورة غير متساوية.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 2" data-en="Question 2">السؤال 2</span>
+                    <div class="question-text" data-ar="إذا كان الضلعان AB̄, DC̄ في الشكل الرباعي ABCD متوازيين، فأي المعطيات التالية كافية لإثبات أن ABCD متوازي أضلاع؟"
+                         data-en="If sides AB̄, DC̄ in quadrilateral ABCD are parallel, which condition is sufficient to prove ABCD is a parallelogram?">
+                        إذا كان الضلعان AB̄, DC̄ في الشكل الرباعي ABCD متوازيين، فأي المعطيات التالية كافية لإثبات أن ABCD متوازي أضلاع؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ AB̄ ≅ AC̄" data-en="Ⓐ AB̄ ≅ AC̄">Ⓐ AB̄ ≅ AC̄</div>
+                        <div class="choice" data-ar="Ⓑ AC̄ ≅ BD̄" data-en="Ⓑ AC̄ ≅ BD̄">Ⓑ AC̄ ≅ BD̄</div>
+                        <div class="choice" data-ar="Ⓒ AD̄ ≅ BC̄" data-en="Ⓒ AD̄ ≅ BC̄">Ⓒ AD̄ ≅ BC̄</div>
+                        <div class="choice correct" data-ar="Ⓓ AB̄ ≅ DC̄" data-en="Ⓓ AB̄ ≅ DC̄">Ⓓ AB̄ ≅ DC̄</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="إذا كان زوج واحد من الأضلاع المتقابلة متوازياً ومتساوياً، فإن الشكل متوازي أضلاع."
+                           data-en="If one pair of opposite sides is both parallel and equal, the quadrilateral is a parallelogram.">
+                           إذا كان زوج واحد من الأضلاع المتقابلة متوازياً ومتساوياً، فإن الشكل متوازي أضلاع.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 3" data-en="Question 3">السؤال 3</span>
+                    <div class="question-text" data-ar="إذا كان ABCD متوازي أضلاع فما طول AC؟"
+                         data-en="If ABCD is a parallelogram with sides (x+4) and 3x, and AC = 12, what is AC?">
+                        إذا كان ABCD متوازي أضلاع فما طول AC؟
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 8" data-en="Ⓐ 8">Ⓐ 8</div>
+                        <div class="choice" data-ar="Ⓑ 12" data-en="Ⓑ 12">Ⓑ 12</div>
+                        <div class="choice correct" data-ar="Ⓒ 24" data-en="Ⓒ 24">Ⓒ 24</div>
+                        <div class="choice" data-ar="Ⓓ 16" data-en="Ⓓ 16">Ⓓ 16</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="الأضلاع المتقابلة متساوية: x+4 = 3x → x = 2. الضلع = 3(2) = 6. القطر AC = 2 × 12 = 24."
+                           data-en="Opposite sides are equal: x+4 = 3x → x = 2. Side = 3(2) = 6. Diagonal AC = 2 × 12 = 24.">
+                           الأضلاع المتقابلة متساوية: x+4 = 3x → x = 2. الضلع = 3(2) = 6. القطر AC = 2 × 12 = 24.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 4" data-en="Question 4">السؤال 4</span>
+                    <div class="question-text" data-ar="قياساً زاويتين متجاورتين في متوازي الأضلاع °(2x+20) و°(3x). أي التالي يساوي قياس الزاوية الكبرى؟"
+                         data-en="Two adjacent angles in a parallelogram measure (2x+20)° and (3x)°. What is the measure of the larger angle?">
+                        قياساً زاويتين متجاورتين في متوازي الأضلاع °(2x+20) و°(3x). أي التالي يساوي قياس الزاوية الكبرى؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 42°" data-en="Ⓐ 42°">Ⓐ 42°</div>
+                        <div class="choice" data-ar="Ⓑ 84°" data-en="Ⓑ 84°">Ⓑ 84°</div>
+                        <div class="choice correct" data-ar="Ⓒ 96°" data-en="Ⓒ 96°">Ⓒ 96°</div>
+                        <div class="choice" data-ar="Ⓓ 148°" data-en="Ⓓ 148°">Ⓓ 148°</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="الزاويتان المتجاورتان في متوازي الأضلاع متكاملتان: (2x+20) + 3x = 180 → 5x = 160 → x = 32. الزاوية الكبرى = 3(32) = 96°."
+                           data-en="Adjacent angles in a parallelogram are supplementary: (2x+20) + 3x = 180 → 5x = 160 → x = 32. Larger angle = 3(32) = 96°.">
+                           الزاويتان المتجاورتان في متوازي الأضلاع متكاملتان: (2x+20) + 3x = 180 → 5x = 160 → x = 32. الزاوية الكبرى = 3(32) = 96°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 5" data-en="Question 5">السؤال 5</span>
+                    <div class="question-text" data-ar="إذا كان الشكل LMNP متوازي أضلاع فما قيمة x؟"
+                         data-en="If LMNP is a parallelogram, what is the value of x?">
+                        إذا كان الشكل LMNP متوازي أضلاع فما قيمة x؟
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 40" data-en="Ⓐ 40">Ⓐ 40</div>
+                        <div class="choice" data-ar="Ⓑ 50" data-en="Ⓑ 50">Ⓑ 50</div>
+                        <div class="choice correct" data-ar="Ⓒ 60" data-en="Ⓒ 60">Ⓒ 60</div>
+                        <div class="choice" data-ar="Ⓓ 100" data-en="Ⓓ 100">Ⓓ 100</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="مجموع الزاويتين المتجاورتين = 180°: x + 40 + 180 - 80 = 180 → x = 60°."
+                           data-en="Sum of adjacent angles = 180°: x + 40 + 180 - 80 = 180 → x = 60°.">
+                           مجموع الزاويتين المتجاورتين = 180°: x + 40 + 180 - 80 = 180 → x = 60°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 6" data-en="Question 6">السؤال 6</span>
+                    <div class="question-text" data-ar="في الشكل ABCD متوازي أضلاع محيطه 42، AB = 6. أوجد طول BC."
+                         data-en="In parallelogram ABCD with perimeter 42 and AB = 6, find BC.">
+                        في الشكل ABCD متوازي أضلاع محيطه 42، AB = 6. أوجد طول BC.
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 6" data-en="Ⓐ 6">Ⓐ 6</div>
+                        <div class="choice" data-ar="Ⓑ 7" data-en="Ⓑ 7">Ⓑ 7</div>
+                        <div class="choice correct" data-ar="Ⓒ 15" data-en="Ⓒ 15">Ⓒ 15</div>
+                        <div class="choice" data-ar="Ⓓ 30" data-en="Ⓓ 30">Ⓓ 30</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="المحيط = 2(AB + BC): 42 = 2(6 + BC) → 21 = 6 + BC → BC = 15."
+                           data-en="Perimeter = 2(AB + BC): 42 = 2(6 + BC) → 21 = 6 + BC → BC = 15.">
+                           المحيط = 2(AB + BC): 42 = 2(6 + BC) → 21 = 6 + BC → BC = 15.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 7" data-en="Question 7">السؤال 7</span>
+                    <div class="question-text" data-ar="إذا كانت النقاط A(-2,3)، B(3,5)، C(4,1)، D(x,y) تمثل رؤوس متوازي الأضلاع ABCD، فما إحداثيات مركز الجميع لمتج ومطرح عمود الارتكاز فيها؟"
+                         data-en="If points A(-2,3), B(3,5), C(4,1), D(x,y) represent vertices of parallelogram ABCD, what are the coordinates of D?">
+                        إذا كانت النقاط A(-2,3)، B(3,5)، C(4,1)، D(x,y) تمثل رؤوس متوازي الأضلاع ABCD، فما إحداثيات النقطة D؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ (-3,7)" data-en="Ⓐ (-3,7)">Ⓐ (-3,7)</div>
+                        <div class="choice" data-ar="Ⓑ (7,-3)" data-en="Ⓑ (7,-3)">Ⓑ (7,-3)</div>
+                        <div class="choice" data-ar="Ⓒ (-1,3)" data-en="Ⓒ (-1,3)">Ⓒ (-1,3)</div>
+                        <div class="choice correct" data-ar="Ⓓ (-1,-1)" data-en="Ⓓ (-1,-1)">Ⓓ (-1,-1)</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="في متوازي الأضلاع، القطران يتنصفان: نقطة المنتصف AC = نقطة المنتصف BD. حساب يعطي D = (-1,-1)."
+                           data-en="In a parallelogram, diagonals bisect each other: midpoint of AC = midpoint of BD. Calculation gives D = (-1,-1).">
+                           في متوازي الأضلاع، القطران يتنصفان: نقطة المنتصف AC = نقطة المنتصف BD. حساب يعطي D = (-1,-1).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 8" data-en="Question 8">السؤال 8</span>
+                    <div class="question-text" data-ar="قيمة y في المستطيل تساوي..."
+                         data-en="The value of y in the rectangle equals...">
+                        قيمة y في المستطيل تساوي...
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 1" data-en="Ⓐ 1">Ⓐ 1</div>
+                        <div class="choice correct" data-ar="Ⓑ 5" data-en="Ⓑ 5">Ⓑ 5</div>
+                        <div class="choice" data-ar="Ⓒ 26" data-en="Ⓒ 26">Ⓒ 26</div>
+                        <div class="choice" data-ar="Ⓓ √27" data-en="Ⓓ √27">Ⓓ √27</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="الأضلاع المتقابلة متساوية: y² + 1 = 26 → y² = 25 → y = 5."
+                           data-en="Opposite sides are equal: y² + 1 = 26 → y² = 25 → y = 5.">
+                           الأضلاع المتقابلة متساوية: y² + 1 = 26 → y² = 25 → y = 5.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 9" data-en="Question 9">السؤال 9</span>
+                    <div class="question-text" data-ar="في المستطيل WXYZ، إذا كان XW = 6 cm، WZ = 8 cm، فإن YW يساوي..."
+                         data-en="In rectangle WXYZ, if XW = 6 cm and WZ = 8 cm, then YW equals...">
+                        في المستطيل WXYZ، إذا كان XW = 6 cm، WZ = 8 cm، فإن YW يساوي...
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 48" data-en="Ⓐ 48">Ⓐ 48</div>
+                        <div class="choice" data-ar="Ⓑ 14" data-en="Ⓑ 14">Ⓑ 14</div>
+                        <div class="choice correct" data-ar="Ⓒ 10" data-en="Ⓒ 10">Ⓒ 10</div>
+                        <div class="choice" data-ar="Ⓓ 8" data-en="Ⓓ 8">Ⓓ 8</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="باستخدام نظرية فيثاغورس: YW = √(6² + 8²) = √(36 + 64) = √100 = 10 cm."
+                           data-en="Using Pythagorean theorem: YW = √(6² + 8²) = √(36 + 64) = √100 = 10 cm.">
+                           باستخدام نظرية فيثاغورس: YW = √(6² + 8²) = √(36 + 64) = √100 = 10 cm.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Polygon Angles -->
+            <div class="worksheet-section">
+                <h2 class="section-title" data-ar="زوايا المضلع" data-en="Polygon Angles">زوايا المضلع</h2>
+
+                <!-- Q10 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 10" data-en="Question 10">السؤال 10</span>
+                    <div class="question-text" data-ar="ما مجموع قياسات الزوايا الداخلية للمضلع الخماسي المنتظم؟"
+                         data-en="What is the sum of interior angles of a regular pentagon?">
+                        ما مجموع قياسات الزوايا الداخلية للمضلع الخماسي المنتظم؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 180°" data-en="Ⓐ 180°">Ⓐ 180°</div>
+                        <div class="choice" data-ar="Ⓑ 380°" data-en="Ⓑ 380°">Ⓑ 380°</div>
+                        <div class="choice correct" data-ar="Ⓒ 540°" data-en="Ⓒ 540°">Ⓒ 540°</div>
+                        <div class="choice" data-ar="Ⓓ 720°" data-en="Ⓓ 720°">Ⓓ 720°</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="مجموع الزوايا الداخلية = (n-2) × 180° = (5-2) × 180° = 540°."
+                           data-en="Sum of interior angles = (n-2) × 180° = (5-2) × 180° = 540°.">
+                           مجموع الزوايا الداخلية = (n-2) × 180° = (5-2) × 180° = 540°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q11 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 11" data-en="Question 11">السؤال 11</span>
+                    <div class="question-text" data-ar="إذا كان مجموع قياسات الزوايا الداخلية لمضلع منتظم يساوي 900°، فإن عدد أضلاعه يساوي..."
+                         data-en="If the sum of interior angles of a regular polygon is 900°, the number of sides is...">
+                        إذا كان مجموع قياسات الزوايا الداخلية لمضلع منتظم يساوي 900°، فإن عدد أضلاعه يساوي...
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 8" data-en="Ⓐ 8">Ⓐ 8</div>
+                        <div class="choice correct" data-ar="Ⓑ 7" data-en="Ⓑ 7">Ⓑ 7</div>
+                        <div class="choice" data-ar="Ⓒ 6" data-en="Ⓒ 6">Ⓒ 6</div>
+                        <div class="choice" data-ar="Ⓓ 5" data-en="Ⓓ 5">Ⓓ 5</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="(n-2) × 180 = 900 → n-2 = 5 → n = 7."
+                           data-en="(n-2) × 180 = 900 → n-2 = 5 → n = 7.">
+                           (n-2) × 180 = 900 → n-2 = 5 → n = 7.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q12 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 12" data-en="Question 12">السؤال 12</span>
+                    <div class="question-text" data-ar="كم عدد أضلاع المضلع المنتظم الذي قياس زاويته الداخلية 135°؟"
+                         data-en="How many sides does a regular polygon have if its interior angle is 135°?">
+                        كم عدد أضلاع المضلع المنتظم الذي قياس زاويته الداخلية 135°؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 5" data-en="Ⓐ 5">Ⓐ 5</div>
+                        <div class="choice" data-ar="Ⓑ 6" data-en="Ⓑ 6">Ⓑ 6</div>
+                        <div class="choice correct" data-ar="Ⓒ 8" data-en="Ⓒ 8">Ⓒ 8</div>
+                        <div class="choice" data-ar="Ⓓ 7" data-en="Ⓓ 7">Ⓓ 7</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="الزاوية الداخلية = (n-2)×180/n: 135 = (n-2)×180/n → 135n = 180n - 360 → n = 8."
+                           data-en="Interior angle = (n-2)×180/n: 135 = (n-2)×180/n → 135n = 180n - 360 → n = 8.">
+                           الزاوية الداخلية = (n-2)×180/n: 135 = (n-2)×180/n → 135n = 180n - 360 → n = 8.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q13 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 13" data-en="Question 13">السؤال 13</span>
+                    <div class="question-text" data-ar="ما قياس الزاوية الداخلية للمضلع الثماني المنتظم؟"
+                         data-en="What is the measure of an interior angle of a regular octagon?">
+                        ما قياس الزاوية الداخلية للمضلع الثماني المنتظم؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 120°" data-en="Ⓐ 120°">Ⓐ 120°</div>
+                        <div class="choice correct" data-ar="Ⓑ 135°" data-en="Ⓑ 135°">Ⓑ 135°</div>
+                        <div class="choice" data-ar="Ⓒ 140°" data-en="Ⓒ 140°">Ⓒ 140°</div>
+                        <div class="choice" data-ar="Ⓓ 240°" data-en="Ⓓ 240°">Ⓓ 240°</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="الزاوية الداخلية = (n-2)×180/n = (8-2)×180/8 = 1080/8 = 135°."
+                           data-en="Interior angle = (n-2)×180/n = (8-2)×180/8 = 1080/8 = 135°.">
+                           الزاوية الداخلية = (n-2)×180/n = (8-2)×180/8 = 1080/8 = 135°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q14 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 14" data-en="Question 14">السؤال 14</span>
+                    <div class="question-text" data-ar="ما قيمة x في الشكل؟"
+                         data-en="What is the value of x in the figure?">
+                        ما قيمة x في الشكل؟
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 50" data-en="Ⓐ 50">Ⓐ 50</div>
+                        <div class="choice" data-ar="Ⓑ 60" data-en="Ⓑ 60">Ⓑ 60</div>
+                        <div class="choice correct" data-ar="Ⓒ 70" data-en="Ⓒ 70">Ⓒ 70</div>
+                        <div class="choice" data-ar="Ⓓ 80" data-en="Ⓓ 80">Ⓓ 80</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="مجموع الزوايا الخارجية = 360°: x = 360 - (70 + 100 + 260) = 70°."
+                           data-en="Sum of exterior angles = 360°: x = 360 - (70 + 100 + 260) = 70°.">
+                           مجموع الزوايا الخارجية = 360°: x = 360 - (70 + 100 + 260) = 70°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q15 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 15" data-en="Question 15">السؤال 15</span>
+                    <div class="question-text" data-ar="ما قيمة x + y في الشكل؟"
+                         data-en="What is the value of x + y in the figure?">
+                        ما قيمة x + y في الشكل؟
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 108" data-en="Ⓐ 108">Ⓐ 108</div>
+                        <div class="choice correct" data-ar="Ⓑ 190" data-en="Ⓑ 190">Ⓑ 190</div>
+                        <div class="choice" data-ar="Ⓒ 216" data-en="Ⓒ 216">Ⓒ 216</div>
+                        <div class="choice" data-ar="Ⓓ 540" data-en="Ⓓ 540">Ⓓ 540</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="مجموع زوايا الخماسي = 540°. إذا كانت زاويتان 160° و x = y، فإن: 2x + 2(160) + 380/2 = 540 → x + y = 190°."
+                           data-en="Sum of pentagon angles = 540°. If two angles are 160° and x = y, then: 2x + 2(160) + 380/2 = 540 → x + y = 190°.">
+                           مجموع زوايا الخماسي = 540°. إذا كانت زاويتان 160° و x = y، فإن: 2x + 2(160) + 380/2 = 540 → x + y = 190°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q16 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 16" data-en="Question 16">السؤال 16</span>
+                    <div class="question-text" data-ar="سداسي منتظم صنعت منه شفرة منشار بقص ستة مثلثات قائمة الزاوية ومتطابقة، بحيث كانت أحرف السداسي أوتاراً في المثلثات المقطوعة، وكان m∠XYZ = 60°، أوجد m∠XZR."
+                         data-en="A regular hexagon is made into a saw blade by cutting six congruent right triangles, where the hexagon's edges are chords in the cut triangles, and m∠XYZ = 60°, find m∠XZR.">
+                        سداسي منتظم صنعت منه شفرة منشار بقص ستة مثلثات قائمة الزاوية ومتطابقة، بحيث كانت أحرف السداسي أوتاراً في المثلثات المقطوعة، وكان m∠XYZ = 60°، أوجد m∠XZR.
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 30°" data-en="Ⓐ 30°">Ⓐ 30°</div>
+                        <div class="choice" data-ar="Ⓑ 45°" data-en="Ⓑ 45°">Ⓑ 45°</div>
+                        <div class="choice correct" data-ar="Ⓒ 60°" data-en="Ⓒ 60°">Ⓒ 60°</div>
+                        <div class="choice" data-ar="Ⓓ 50°" data-en="Ⓓ 50°">Ⓓ 50°</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="في السداسي المنتظم المقسم لمثلثات متساوية، جميع الزوايا المركزية = 60°."
+                           data-en="In a regular hexagon divided into equilateral triangles, all central angles = 60°.">
+                           في السداسي المنتظم المقسم لمثلثات متساوية، جميع الزوايا المركزية = 60°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q17 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 17" data-en="Question 17">السؤال 17</span>
+                    <div class="question-text" data-ar="إذا كان الشكل سداسياً منتظماً فما قيمة x؟"
+                         data-en="If the shape is a regular hexagon, what is the value of x?">
+                        إذا كان الشكل سداسياً منتظماً فما قيمة x؟
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 20" data-en="Ⓐ 20">Ⓐ 20</div>
+                        <div class="choice" data-ar="Ⓑ 30" data-en="Ⓑ 30">Ⓑ 30</div>
+                        <div class="choice correct" data-ar="Ⓒ 60" data-en="Ⓒ 60">Ⓒ 60</div>
+                        <div class="choice" data-ar="Ⓓ 120" data-en="Ⓓ 120">Ⓓ 120</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="الزاوية الخارجية للسداسي = 360/6 = 60°."
+                           data-en="Exterior angle of hexagon = 360/6 = 60°.">
+                           الزاوية الخارجية للسداسي = 360/6 = 60°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q18 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 18" data-en="Question 18">السؤال 18</span>
+                    <div class="question-text" data-ar="في الشكل m∠1 يساوي..."
+                         data-en="In the figure, m∠1 equals...">
+                        في الشكل m∠1 يساوي...
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 30°" data-en="Ⓐ 30°">Ⓐ 30°</div>
+                        <div class="choice correct" data-ar="Ⓑ 50°" data-en="Ⓑ 50°">Ⓑ 50°</div>
+                        <div class="choice" data-ar="Ⓒ 60°" data-en="Ⓒ 60°">Ⓒ 60°</div>
+                        <div class="choice" data-ar="Ⓓ 150°" data-en="Ⓓ 150°">Ⓓ 150°</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="الزاوية المتممة لمجموع الزوايا المعطاة: ∠1 = 180 - 130 = 50°."
+                           data-en="Supplementary angle to sum of given angles: ∠1 = 180 - 130 = 50°.">
+                           الزاوية المتممة لمجموع الزوايا المعطاة: ∠1 = 180 - 130 = 50°.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: More Quadrilaterals -->
+            <div class="worksheet-section">
+                <h2 class="section-title" data-ar="الأشكال الرباعية - تكملة" data-en="Quadrilaterals - Continued">الأشكال الرباعية - تكملة</h2>
+
+                <!-- Q19 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 19" data-en="Question 19">السؤال 19</span>
+                    <div class="question-text" data-ar="إذا كان الشكل مستطيلاً فما m∠AED؟"
+                         data-en="If the shape is a rectangle, what is m∠AED?">
+                        إذا كان الشكل مستطيلاً فما m∠AED؟
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 20°" data-en="Ⓐ 20°">Ⓐ 20°</div>
+                        <div class="choice" data-ar="Ⓑ 40°" data-en="Ⓑ 40°">Ⓑ 40°</div>
+                        <div class="choice correct" data-ar="Ⓒ 80°" data-en="Ⓒ 80°">Ⓒ 80°</div>
+                        <div class="choice" data-ar="Ⓓ 120°" data-en="Ⓓ 120°">Ⓓ 120°</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="في المستطيل، القطران متساويان ويتنصفان. الزوايا الأربع = 90°. ∠AED = 180 - (70 + 40) = 80°."
+                           data-en="In a rectangle, diagonals are equal and bisect. All four angles = 90°. ∠AED = 180 - (70 + 40) = 80°.">
+                           في المستطيل، القطران متساويان ويتنصفان. الزوايا الأربع = 90°. ∠AED = 180 - (70 + 40) = 80°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q20 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 20" data-en="Question 20">السؤال 20</span>
+                    <div class="question-text" data-ar="في أي الأشكال التالية الأقطار تكون متطابقة دائماً؟"
+                         data-en="Which of the following shapes always has congruent diagonals?">
+                        في أي الأشكال التالية الأقطار تكون متطابقة دائماً؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ المعين" data-en="Ⓐ Rhombus">Ⓐ المعين</div>
+                        <div class="choice correct" data-ar="Ⓑ المستطيل" data-en="Ⓑ Rectangle">Ⓑ المستطيل</div>
+                        <div class="choice" data-ar="Ⓒ متوازي الأضلاع" data-en="Ⓒ Parallelogram">Ⓒ متوازي الأضلاع</div>
+                        <div class="choice" data-ar="Ⓓ الطائرة الورقية" data-en="Ⓓ Kite">Ⓓ الطائرة الورقية</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="المستطيل والمربع لهما أقطار متطابقة (متساوية) دائماً."
+                           data-en="Rectangle and square always have congruent (equal) diagonals.">
+                           المستطيل والمربع لهما أقطار متطابقة (متساوية) دائماً.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q21 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 21" data-en="Question 21">السؤال 21</span>
+                    <div class="question-text" data-ar="في المعين ABCD، يتقاطع قطراه في النقطة E. إذا كان AB = 5، ED = 4، فأوجد AE."
+                         data-en="In rhombus ABCD, diagonals intersect at point E. If AB = 5 and ED = 4, find AE.">
+                        في المعين ABCD، يتقاطع قطراه في النقطة E. إذا كان AB = 5، ED = 4، فأوجد AE.
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice correct" data-ar="Ⓐ 3" data-en="Ⓐ 3">Ⓐ 3</div>
+                        <div class="choice" data-ar="Ⓑ 4" data-en="Ⓑ 4">Ⓑ 4</div>
+                        <div class="choice" data-ar="Ⓒ 5" data-en="Ⓒ 5">Ⓒ 5</div>
+                        <div class="choice" data-ar="Ⓓ 6" data-en="Ⓓ 6">Ⓓ 6</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="في المعين، القطران متعامدان ويتنصفان. ED = 4، باستخدام فيثاغورس: AE = √(5² - 4²) = √(25 - 16) = √9 = 3."
+                           data-en="In a rhombus, diagonals are perpendicular and bisect. ED = 4, using Pythagorean: AE = √(5² - 4²) = √(25 - 16) = √9 = 3.">
+                           في المعين، القطران متعامدان ويتنصفان. ED = 4، باستخدام فيثاغورس: AE = √(5² - 4²) = √(25 - 16) = √9 = 3.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q22 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 22" data-en="Question 22">السؤال 22</span>
+                    <div class="question-text" data-ar="في المعين ABCD، إذا كان BD = 24، AC = 10، فأوجد طول ضلع المعين."
+                         data-en="In rhombus ABCD, if BD = 24 and AC = 10, find the side length.">
+                        في المعين ABCD، إذا كان BD = 24، AC = 10، فأوجد طول ضلع المعين.
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 5" data-en="Ⓐ 5">Ⓐ 5</div>
+                        <div class="choice" data-ar="Ⓑ 8" data-en="Ⓑ 8">Ⓑ 8</div>
+                        <div class="choice correct" data-ar="Ⓒ 13" data-en="Ⓒ 13">Ⓒ 13</div>
+                        <div class="choice" data-ar="Ⓓ 15" data-en="Ⓓ 15">Ⓓ 15</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="نصف القطر BD = 12، نصف القطر AC = 5. الضلع = √(12² + 5²) = √(144 + 25) = √169 = 13."
+                           data-en="Half of BD = 12, half of AC = 5. Side = √(12² + 5²) = √(144 + 25) = √169 = 13.">
+                           نصف القطر BD = 12، نصف القطر AC = 5. الضلع = √(12² + 5²) = √(144 + 25) = √169 = 13.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q23 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 23" data-en="Question 23">السؤال 23</span>
+                    <div class="question-text" data-ar="في المعين ABCD، ما قيمة x؟"
+                         data-en="In rhombus ABCD, what is the value of x?">
+                        في المعين ABCD، ما قيمة x؟
+                    </div>
+                    <div class="figure-note" data-ar="⚠️ الشكل موجود في الورقة" data-en="⚠️ Figure is in the paper">⚠️ الشكل موجود في الورقة</div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 20" data-en="Ⓐ 20">Ⓐ 20</div>
+                        <div class="choice" data-ar="Ⓑ 30" data-en="Ⓑ 30">Ⓑ 30</div>
+                        <div class="choice correct" data-ar="Ⓒ 60" data-en="Ⓒ 60">Ⓒ 60</div>
+                        <div class="choice" data-ar="Ⓓ 120" data-en="Ⓓ 120">Ⓓ 120</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="في المعين، الزوايا المتقابلة متساوية. إذا كانت إحدى الزوايا 30°، فالزاوية المجاورة = 180 - 2(30) = 120°، ونصفها = 60°."
+                           data-en="In a rhombus, opposite angles are equal. If one angle is 30°, adjacent angle = 180 - 2(30) = 120°, and half of it = 60°.">
+                           في المعين، الزوايا المتقابلة متساوية. إذا كانت إحدى الزوايا 30°، فالزاوية المجاورة = 180 - 2(30) = 120°، ونصفها = 60°.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q24 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 24" data-en="Question 24">السؤال 24</span>
+                    <div class="question-text" data-ar="إذا كان ABCD معيناً، فأي التالي صحيح ليصبح مستطيلاً؟"
+                         data-en="If ABCD is a rhombus, which condition makes it a rectangle?">
+                        إذا كان ABCD معيناً، فأي التالي صحيح ليصبح مستطيلاً؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ AB = CD" data-en="Ⓐ AB = CD">Ⓐ AB = CD</div>
+                        <div class="choice correct" data-ar="Ⓑ AC = BD" data-en="Ⓑ AC = BD">Ⓑ AC = BD</div>
+                        <div class="choice" data-ar="Ⓒ AD = BC" data-en="Ⓒ AD = BC">Ⓒ AD = BC</div>
+                        <div class="choice" data-ar="Ⓓ AC ≠ BD" data-en="Ⓓ AC ≠ BD">Ⓓ AC ≠ BD</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="إذا كانت أقطار المعين متساوية (AC = BD)، فإنه يصبح مربعاً (حالة خاصة من المستطيل)."
+                           data-en="If the diagonals of a rhombus are equal (AC = BD), it becomes a square (special case of rectangle).">
+                           إذا كانت أقطار المعين متساوية (AC = BD)، فإنه يصبح مربعاً (حالة خاصة من المستطيل).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q25 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 25" data-en="Question 25">السؤال 25</span>
+                    <div class="question-text" data-ar="في الشكل مربع محيطه 60 وطول ضلعه 2x+3، أوجد قيمة x."
+                         data-en="A square has perimeter 60 and side length 2x+3, find x.">
+                        في الشكل مربع محيطه 60 وطول ضلعه 2x+3، أوجد قيمة x.
+                    </div>
+                    <div class="choices">
+                        <div class="choice correct" data-ar="Ⓐ 6" data-en="Ⓐ 6">Ⓐ 6</div>
+                        <div class="choice" data-ar="Ⓑ 13" data-en="Ⓑ 13">Ⓑ 13</div>
+                        <div class="choice" data-ar="Ⓒ 18" data-en="Ⓒ 18">Ⓒ 18</div>
+                        <div class="choice" data-ar="Ⓓ 28" data-en="Ⓓ 28">Ⓓ 28</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="المحيط = 4 × الضلع: 60 = 4(2x+3) → 60 = 8x + 12 → x = 6."
+                           data-en="Perimeter = 4 × side: 60 = 4(2x+3) → 60 = 8x + 12 → x = 6.">
+                           المحيط = 4 × الضلع: 60 = 4(2x+3) → 60 = 8x + 12 → x = 6.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q26 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 26" data-en="Question 26">السؤال 26</span>
+                    <div class="question-text" data-ar="في المربع ABCD، إذا كان AE = 6، فإن BD يساوي..."
+                         data-en="In square ABCD, if AE = 6, then BD equals...">
+                        في المربع ABCD، إذا كان AE = 6، فإن BD يساوي...
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ 3" data-en="Ⓐ 3">Ⓐ 3</div>
+                        <div class="choice" data-ar="Ⓑ 6" data-en="Ⓑ 6">Ⓑ 6</div>
+                        <div class="choice correct" data-ar="Ⓒ 12" data-en="Ⓒ 12">Ⓒ 12</div>
+                        <div class="choice" data-ar="Ⓓ 24" data-en="Ⓓ 24">Ⓓ 24</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="في المربع، القطران متساويان ويتنصفان. إذا كان AE = 6 (نصف القطر)، فإن BD = 2 × 6 = 12."
+                           data-en="In a square, diagonals are equal and bisect. If AE = 6 (half diagonal), then BD = 2 × 6 = 12.">
+                           في المربع، القطران متساويان ويتنصفان. إذا كان AE = 6 (نصف القطر)، فإن BD = 2 × 6 = 12.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Q27 -->
+                <div class="question-card">
+                    <span class="question-number" data-ar="السؤال 27" data-en="Question 27">السؤال 27</span>
+                    <div class="question-text" data-ar="ذهب فهد مع عائلته في رحلة، واختار منطقة مربعة ABCD ليصب به خيمتهم. إحداثيات زواياه A(-4,4)، B(6,4)، C(6,-6)، D(-4,-6). ما إحداثيات مركز الخيمة لنتمج ومطرح عمود الارتكاز فيها؟"
+                         data-en="Fahd chose a square region ABCD for camping with vertices A(-4,4), B(6,4), C(6,-6), D(-4,-6). What are the coordinates of the center?">
+                        ذهب فهد مع عائلته في رحلة، واختار منطقة مربعة ABCD ليصب به خيمتهم. إحداثيات زواياه A(-4,4)، B(6,4)، C(6,-6)، D(-4,-6). ما إحداثيات مركز الخيمة لنتمج ومطرح عمود الارتكاز فيها؟
+                    </div>
+                    <div class="choices">
+                        <div class="choice" data-ar="Ⓐ (1,1)" data-en="Ⓐ (1,1)">Ⓐ (1,1)</div>
+                        <div class="choice" data-ar="Ⓑ (-1,-1)" data-en="Ⓑ (-1,-1)">Ⓑ (-1,-1)</div>
+                        <div class="choice" data-ar="Ⓒ (-1,1)" data-en="Ⓒ (-1,1)">Ⓒ (-1,1)</div>
+                        <div class="choice correct" data-ar="Ⓓ (1,-1)" data-en="Ⓓ (1,-1)">Ⓓ (1,-1)</div>
+                    </div>
+                    <div class="explanation">
+                        <div class="explanation-title" data-ar="التفسير:" data-en="Explanation:">التفسير:</div>
+                        <p data-ar="المركز = منتصف القطر AC = ((-4+6)/2, (4-6)/2) = (1,-1)."
+                           data-en="Center = midpoint of diagonal AC = ((-4+6)/2, (4-6)/2) = (1,-1).">
+                           المركز = منتصف القطر AC = ((-4+6)/2, (4-6)/2) = (1,-1).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            const body = document.body;
+            const langButton = document.querySelector('.lang-toggle');
+            
+            if (currentLang === 'ar') {
+                currentLang = 'en';
+                body.setAttribute('dir', 'ltr');
+                body.setAttribute('lang', 'en');
+                langButton.textContent = 'العربية';
+            } else {
+                currentLang = 'ar';
+                body.setAttribute('dir', 'rtl');
+                body.setAttribute('lang', 'ar');
+                langButton.textContent = 'English';
+            }
+
+            // Update all text elements
+            document.querySelectorAll('[data-ar]').forEach(element => {
+                if (currentLang === 'ar') {
+                    element.textContent = element.getAttribute('data-ar');
+                } else {
+                    element.textContent = element.getAttribute('data-en');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
